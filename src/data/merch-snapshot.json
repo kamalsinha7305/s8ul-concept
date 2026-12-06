@@ -1,0 +1,141 @@
+{
+  "capturedAt": "2026-12-06T08:09:04.494Z",
+  "products": [
+    {
+      "id": 8975599763617,
+      "title": "The Gauntlet | Limited Edition iQOO SouL Jacket",
+      "handle": "the-gauntlet-limited-edition-iqoo-soul-jacket",
+      "body_html": "<p>Worn by our boys. Smashing it in the 2026 finals. Now, yours to own.</p>\n<p>The Gauntlet marks a moment that will go down in iQOO SouL history. Worn by our boys at the PMGC Gauntlet as they secured their place in the PMGC Finals, this jacket carries the pride of our team, and every fan who believed in them.</p>\n<p>In signature blue and black, it features the SouL crest beneath five stars, each representing a victory in the team’s journey. Now, it becomes part of another milestone, one you can proudly wear.</p>\n<p>Only select fans will ever get to call The Gauntlet their own. Released in limited quantities and available for a limited time, this is your chance to own the jacket from an unforgettable chapter in the SouL story.</p>\n<p>Own a piece of our history. Wear it with pride.</p>",
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0764/2506/8705/files/iQOOSouL-Jacket.Front.png?v=1796130209",
+          "width": 1080,
+          "height": 1215
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0764/2506/8705/files/iQOOSouL-Jacket.Back.png?v=1796130209",
+          "width": 1080,
+          "height": 1215
+        }
+      ],
+      "variants": [
+        {
+          "id": 49353437085857,
+          "title": "XL",
+          "price": "3699.00",
+          "available": false
+        },
+        {
+          "id": 49353437118625,
+          "title": "4XL",
+          "price": "3699.00",
+          "available": false
+        },
+        {
+          "id": 49353437151393,
+          "title": "3XL",
+          "price": "3699.00",
+          "available": false
+        },
+        {
+          "id": 49353437184161,
+          "title": "2XL",
+          "price": "3699.00",
+          "available": false
+        },
+        {
+          "id": 49353437216929,
+          "title": "L",
+          "price": "3699.00",
+          "available": true
+        },
+        {
+          "id": 49353437249697,
+          "title": "M",
+          "price": "3699.00",
+          "available": true
+        },
+        {
+          "id": 49353437282465,
+          "title": "S",
+          "price": "3699.00",
+          "available": false
+        }
+      ]
+    },
+    {
+      "id": 8817249550497,
+      "title": "iQOO SouL 2026 Jersey | The Ones Who Stayed",
+      "handle": "soul-new-jersey",
+      "body_html": "<p>You’ve seen us wear it through the season. You’ve cheered us on, sat through the tough losses and waited for the wins. We know what these colours mean to you. Now it’s your turn to wear them.</p>\n<p>With an off-white base, signature blue panels and navy detailing, the jersey features an interconnected pattern representing the players, creators and fans who make iQOO SouL.</p>\n<p>Above the SouL crest, five stars mark five unforgettable wins:</p>\n<p>★ PMIS 2019<br>★ PMCO Spring Split: India 2019<br>★ BMPS Season 1 2022<br>★ BGIS 2026<br>★ BMSD 2026</p>\n<p>Wear it like a badge of honour. You stood by us through the lows. These highs belong to you too.</p>\n<p>Same Roots. New Heights.</p>",
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0764/2506/8705/files/S8UL_JERSEY_FRONT_1.png?v=1794123317",
+          "width": 707,
+          "height": 1086
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0764/2506/8705/files/S8UL_JERSEY_BACK.png?v=1794061431",
+          "width": 678,
+          "height": 1086
+        }
+      ],
+      "variants": [
+        {
+          "id": 48189846388897,
+          "title": "XS",
+          "price": "1599.00",
+          "available": true
+        },
+        {
+          "id": 48189846421665,
+          "title": "S",
+          "price": "1599.00",
+          "available": true
+        },
+        {
+          "id": 48189846454433,
+          "title": "M",
+          "price": "1599.00",
+          "available": true
+        },
+        {
+          "id": 48189846487201,
+          "title": "L",
+          "price": "1599.00",
+          "available": true
+        },
+        {
+          "id": 48189846519969,
+          "title": "XL",
+          "price": "1599.00",
+          "available": true
+        },
+        {
+          "id": 48189846552737,
+          "title": "2XL",
+          "price": "1599.00",
+          "available": true
+        },
+        {
+          "id": 48189846585505,
+          "title": "3XL",
+          "price": "1599.00",
+          "available": true
+        },
+        {
+          "id": 48189846618273,
+          "title": "4XL",
+          "price": "1599.00",
+          "available": true
+        },
+        {
+          "id": 49417457172641,
+          "title": "5XL",
+          "price": "1699.00",
+          "available": true
+        }
+      ]
+    }
+  ]
+}

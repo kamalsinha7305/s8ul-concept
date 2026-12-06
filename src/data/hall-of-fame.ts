@@ -1,0 +1,290 @@
+import { SOURCES } from "./site";
+
+export type FameKind = "title" | "award" | "milestone";
+
+export interface FameEntry {
+  id: string;
+  year: number;
+  kind: FameKind;
+  title: string;
+  event: string;
+  game?: string;
+  team?: string;
+  detail?: string;
+  /** One of the five stars above the crest on the 2026 jersey. */
+  jerseyStar?: boolean;
+  source: string;
+}
+
+/**
+ * Trophy cabinet. Every entry links to where it was verified:
+ * the 2026 jersey description (s8ul.club), Wikipedia's S8UL Esports article
+ * (Achievements/Awards sections, read 2026-12-06) and news coverage.
+ */
+export const FAME: FameEntry[] = [
+  {
+    id: "team-soul-founded",
+    year: 2018,
+    kind: "milestone",
+    title: "Team SouL is born",
+    event: "Founded by Naman “MortaL” Mathur",
+    game: "PUBG Mobile",
+    source: SOURCES.wikipedia,
+  },
+  {
+    id: "pmis-2019",
+    year: 2019,
+    kind: "title",
+    title: "Champions",
+    event: "PUBG Mobile India Series 2019",
+    game: "PUBG Mobile",
+    team: "Team SouL",
+    jerseyStar: true,
+    source: SOURCES.jersey,
+  },
+  {
+    id: "pmco-2019",
+    year: 2019,
+    kind: "title",
+    title: "Champions",
+    event: "PMCO 2019 Spring Split: India",
+    game: "PUBG Mobile",
+    team: "Team SouL",
+    jerseyStar: true,
+    source: SOURCES.jersey,
+  },
+  {
+    id: "s8ul-formed",
+    year: 2020,
+    kind: "milestone",
+    title: "S8UL is formed",
+    event: "Team SouL and 8Bit Creatives merge",
+    detail: "Founded by Naman Mathur, Animesh Agarwal and Lokesh Jain.",
+    source: SOURCES.wikipedia,
+  },
+  {
+    id: "bmps-2022",
+    year: 2022,
+    kind: "title",
+    title: "Champions",
+    event: "BMPS 2022 Season 1",
+    game: "BGMI",
+    team: "Team SouL",
+    jerseyStar: true,
+    source: SOURCES.jersey,
+  },
+  {
+    id: "ea-2022",
+    year: 2022,
+    kind: "award",
+    title: "Content Group of the Year",
+    event: "Esports Awards 2022",
+    detail: "The first Indian esports organisation to win at the Esports Awards.",
+    source: SOURCES.esportsAwards2022,
+  },
+  {
+    id: "unite-2023",
+    year: 2023,
+    kind: "title",
+    title: "Champions",
+    event: "Pokémon UNITE Championship Series 2023: India",
+    game: "Pokémon UNITE",
+    detail: "Swept FS Esports 2–0 in the final.",
+    source: SOURCES.wikipedia,
+  },
+  {
+    id: "ea-2023",
+    year: 2023,
+    kind: "award",
+    title: "Content Group of the Year",
+    event: "Esports Awards 2023",
+    source: SOURCES.wikipedia,
+  },
+  {
+    id: "unite-2024",
+    year: 2024,
+    kind: "title",
+    title: "Champions",
+    event: "Pokémon UNITE Championship Series 2024: India Qualifier",
+    game: "Pokémon UNITE",
+    detail: "Beat Zenigame 2–1 in the final.",
+    source: SOURCES.wikipedia,
+  },
+  {
+    id: "bgms-s3",
+    year: 2024,
+    kind: "title",
+    title: "Champions",
+    event: "BGMI Masters Series Season 3",
+    game: "BGMI",
+    source: SOURCES.wikipedia,
+  },
+  {
+    id: "ea-2024",
+    year: 2024,
+    kind: "award",
+    title: "Content Group of the Year",
+    event: "Esports Awards 2024",
+    source: SOURCES.wikipedia,
+  },
+  {
+    id: "mobies-2024",
+    year: 2024,
+    kind: "award",
+    title: "Mobile Gaming",
+    event: "MOBIES Awards 2024",
+    source: SOURCES.wikipedia,
+  },
+  {
+    id: "lol-2025",
+    year: 2025,
+    kind: "title",
+    title: "Champions",
+    event: "Legends Ascend South Asia 2025",
+    game: "League of Legends",
+    source: SOURCES.wikipedia,
+  },
+  {
+    id: "cegc-2025",
+    year: 2025,
+    kind: "title",
+    title: "Champions",
+    event: "Chennai Esports Global Championship 2025",
+    game: "BGMI",
+    source: SOURCES.wikipedia,
+  },
+  {
+    id: "unite-2025",
+    year: 2025,
+    kind: "title",
+    title: "Champions",
+    event: "Pokémon UNITE Championship Series 2025: India Qualifier",
+    game: "Pokémon UNITE",
+    source: SOURCES.wikipedia,
+  },
+  {
+    id: "ea-2025",
+    year: 2025,
+    kind: "award",
+    title: "Content Group of the Year",
+    event: "Esports Awards 2025",
+    detail: "Four years in a row (2022–2025).",
+    source: SOURCES.wikipedia,
+  },
+  {
+    id: "ewc-2025",
+    year: 2025,
+    kind: "milestone",
+    title: "Esports World Cup debut",
+    event: "EWC 2025, Riyadh",
+    detail: "Nihal Sarin (Chess) and Jonny (EA FC) both finished top 8.",
+    source: SOURCES.wikipedia,
+  },
+  {
+    id: "bgis-2026",
+    year: 2026,
+    kind: "title",
+    title: "Champions",
+    event: "BGIS 2026",
+    game: "BGMI",
+    team: "iQOO SouL",
+    detail: "Ended a four-year wait for an official title.",
+    jerseyStar: true,
+    source: SOURCES.wikipedia,
+  },
+  {
+    id: "bmsd-2026",
+    year: 2026,
+    kind: "title",
+    title: "Champions",
+    event: "Battlegrounds Mobile India Showdown 2026",
+    game: "BGMI",
+    team: "iQOO SouL",
+    detail: "₹30,00,000 winner's cheque.",
+    jerseyStar: true,
+    source: SOURCES.bmsd2026,
+  },
+  {
+    id: "ewc-cpp",
+    year: 2026,
+    kind: "milestone",
+    title: "EWC Club Partner",
+    event: "Esports World Cup Foundation Club Partner Program",
+    detail: "Selected on 30 April 2026.",
+    source: SOURCES.wikipedia,
+  },
+  {
+    id: "pic-2026",
+    year: 2026,
+    kind: "title",
+    title: "Champions",
+    event: "PUBG India Challenge 2026",
+    game: "PUBG: Battlegrounds",
+    detail: "Winners of the first edition.",
+    source: SOURCES.pic2026,
+  },
+  {
+    id: "vcsa-2026",
+    year: 2026,
+    kind: "title",
+    title: "Champions",
+    event: "VCSA 2026 Split 1",
+    game: "VALORANT",
+    source: SOURCES.wikipedia,
+  },
+  {
+    id: "hok-2026",
+    year: 2026,
+    kind: "title",
+    title: "Champions",
+    event: "HoK International Championship 2026: India Qualifier",
+    game: "Honor of Kings",
+    detail: "Also qualified for the Honor of Kings World Cup at EWC 2026.",
+    source: SOURCES.kic2026,
+  },
+  {
+    id: "unite-2026",
+    year: 2026,
+    kind: "title",
+    title: "Champions",
+    event: "Pokémon UNITE Championship Series 2026: India",
+    game: "Pokémon UNITE",
+    detail: "Representing India at the 2026 World Championships.",
+    source: SOURCES.unite2026,
+  },
+  {
+    id: "trackmania-2026",
+    year: 2026,
+    kind: "title",
+    title: "Champion",
+    event: "Trackmania India Cup & Asia Cup 2026",
+    game: "TrackMania",
+    team: "Spark",
+    source: SOURCES.wikipedia,
+  },
+  {
+    id: "chess-2026",
+    year: 2026,
+    kind: "title",
+    title: "Winner",
+    event: "DreamHack Atlanta 2026: Road to EWC",
+    game: "Chess",
+    team: "Aravindh Chithambaram",
+    source: SOURCES.wikipedia,
+  },
+  {
+    id: "pmgc-2026",
+    year: 2026,
+    kind: "milestone",
+    title: "PMGC 2026 Grand Finals",
+    event: "Qualified via the PMGC Gauntlet",
+    game: "BGMI",
+    team: "iQOO SouL",
+    source: SOURCES.gauntlet,
+  },
+];
+
+export const TITLE_COUNT = FAME.filter((f) => f.kind === "title").length;
+export const ESPORTS_AWARDS_WINS = FAME.filter((f) => f.kind === "award" && f.event.startsWith("Esports Awards")).length;
+export const FAME_YEARS = [...new Set(FAME.map((f) => f.year))].sort((a, b) => a - b);
+export const JERSEY_STARS = FAME.filter((f) => f.jerseyStar);

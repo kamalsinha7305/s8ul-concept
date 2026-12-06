@@ -1,26 +1,445 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ───────────────────────── Design tokens ───────────────────────── */
+@theme {
+  --color-ink: #05070b;
+  --color-panel: #0b1016;
+  --color-panel-2: #111823;
+  --color-edge: rgb(255 255 255 / 0.08);
+  --color-neon: #b9f63c;
+  --color-neon-dim: #7fae20;
+  --color-soul: #2f7bff;
+  --color-flame: #ff7a1a;
+  --color-gold: #ffc44d;
+  --color-live: #ff2e4d;
+  --color-text: #e9eef5;
+  --color-mute: #8a96a8;
+
+  --font-display: var(--font-saira), "Arial Narrow", sans-serif;
+  --font-hud: var(--font-chakra), ui-monospace, monospace;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --animate-marquee: marquee var(--marquee-duration, 45s) linear infinite;
+  --animate-live: live-pulse 1.6s ease-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-scan: scan 2.4s linear infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(255 46 77 / 0.7);
+  }
+  80%,
+  100% {
+    box-shadow: 0 0 0 10px rgb(255 46 77 / 0);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+@keyframes shine {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  60%,
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+@keyframes glitch-a {
+  0%,
+  86%,
+  100% {
+    clip-path: inset(0 0 100% 0);
+    transform: translate(0);
+  }
+  88% {
+    clip-path: inset(12% 0 58% 0);
+    transform: translate(-4px, -1px);
+  }
+  91% {
+    clip-path: inset(62% 0 8% 0);
+    transform: translate(3px, 1px);
+  }
+  94% {
+    clip-path: inset(36% 0 40% 0);
+    transform: translate(-2px, 0);
+  }
+}
+@keyframes glitch-b {
+  0%,
+  84%,
+  100% {
+    clip-path: inset(0 0 100% 0);
+    transform: translate(0);
+  }
+  87% {
+    clip-path: inset(70% 0 4% 0);
+    transform: translate(4px, 1px);
+  }
+  90% {
+    clip-path: inset(8% 0 72% 0);
+    transform: translate(-3px, -1px);
+  }
+  95% {
+    clip-path: inset(44% 0 30% 0);
+    transform: translate(2px, 0);
+  }
+}
+@keyframes boot-out {
+  0%,
+  88% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes boot-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes boot-line {
+  to {
+    opacity: 1;
   }
 }
 
+/* ───────────────────────── Base ───────────────────────── */
+:root {
+  color-scheme: dark;
+  --hud-cut: 14px;
+  --accent: var(--color-neon);
+}
+
+html {
+  background: var(--color-ink);
+  scrollbar-color: var(--color-neon-dim) var(--color-ink);
+}
+
+/* Konami "God Mode": the accent turns gold everywhere. */
+html[data-godmode] {
+  --color-neon: #ffd23f;
+  --color-neon-dim: #c99a14;
+  --color-soul: #ff5ec4;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgb(47 123 255 / 0.12), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgb(185 246 60 / 0.08), transparent 60%),
+    var(--color-ink);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-neon);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-neon);
+  outline-offset: 3px;
+}
+
+/* CRT scanlines + film grain over everything (purely decorative). */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 70;
+}
+body::before {
+  background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.022) 0 1px, transparent 1px 3px);
+}
+body::after {
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ───────────────────────── HUD components ───────────────────────── */
+@layer components {
+  /* Angled-corner panel with a gradient hairline border (works on the diagonals too). */
+  .hud {
+    --hud-shape: polygon(
+      0 0,
+      calc(100% - var(--hud-cut)) 0,
+      100% var(--hud-cut),
+      100% 100%,
+      var(--hud-cut) 100%,
+      0 calc(100% - var(--hud-cut))
+    );
+    position: relative;
+    isolation: isolate;
+    clip-path: var(--hud-shape);
+    background: var(
+      --hud-border,
+      linear-gradient(140deg, rgb(185 246 60 / 0.45), rgb(255 255 255 / 0.07) 38%, rgb(255 255 255 / 0.05) 62%, rgb(47 123 255 / 0.4))
+    );
+  }
+  .hud::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    clip-path: var(--hud-shape);
+    background: var(--hud-fill, linear-gradient(180deg, var(--color-panel-2), var(--color-panel)));
+  }
+  .hud-sm {
+    --hud-cut: 9px;
+  }
+  .hud-lg {
+    --hud-cut: 22px;
+  }
+
+  /* Corner brackets [ ] */
+  .brackets {
+    position: relative;
+  }
+  .brackets::before,
+  .brackets::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--color-neon);
+    pointer-events: none;
+  }
+  .brackets::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+  }
+  .brackets::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+  }
+
+  /* Angled button */
+  .btn {
+    --hud-cut: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.4rem;
+    font-family: var(--font-hud);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    clip-path: polygon(var(--hud-cut) 0, 100% 0, 100% calc(100% - var(--hud-cut)), calc(100% - var(--hud-cut)) 100%, 0 100%, 0 var(--hud-cut));
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease,
+      color 0.2s ease,
+      filter 0.2s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .btn-primary {
+    background: var(--color-neon);
+    color: var(--color-ink);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.08) drop-shadow(0 0 18px rgb(185 246 60 / 0.45));
+  }
+  .btn-ghost {
+    background: rgb(255 255 255 / 0.04);
+    color: var(--color-text);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+  }
+  .btn-ghost:hover {
+    background: rgb(255 255 255 / 0.09);
+    color: var(--color-neon);
+  }
+
+  /* Small uppercase HUD label */
+  .label {
+    font-family: var(--font-hud);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-mute);
+  }
+
+  /* Glitching text: needs data-text equal to the content. */
+  .glitch {
+    position: relative;
+    display: inline-block;
+  }
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .glitch::before {
+    color: var(--color-soul);
+    animation: glitch-a 3.2s infinite steps(1);
+    mix-blend-mode: screen;
+  }
+  .glitch::after {
+    color: var(--color-live);
+    animation: glitch-b 3.2s infinite steps(1);
+    mix-blend-mode: screen;
+  }
+  .glitch-hover::before,
+  .glitch-hover::after {
+    animation-play-state: paused;
+    opacity: 0;
+  }
+  .glitch-hover:hover::before,
+  .glitch-hover:hover::after {
+    animation-play-state: running;
+    opacity: 1;
+    animation-duration: 0.9s;
+  }
+
+  /* Light sweep across an element */
+  .shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.22), transparent);
+    transform: translateX(-120%) skewX(-18deg);
+    animation: shine 4.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* Neon grid floor used behind heroes */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgb(185 246 60 / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(185 246 60 / 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 1px rgb(255 255 255 / 0.22);
+    color: transparent;
+  }
+
+  .live-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 9999px;
+    background: var(--color-live);
+    animation: var(--animate-live);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ───────────────────────── Boot screen (CSS-driven, no JS needed to hide) ───────────────────────── */
+.boot {
+  animation: boot-out 1.9s ease forwards;
+}
+.boot-bar {
+  transform-origin: left;
+  animation: boot-bar 1.5s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+.boot-caret {
+  animation: blink 0.8s steps(1) infinite;
+}
+html[data-booted] .boot {
+  display: none;
+}
+
+/* ───────────────────────── Custom crosshair cursor (fine pointers only) ───────────────────────── */
+@media (pointer: fine) {
+  html[data-crosshair] body,
+  html[data-crosshair] a,
+  html[data-crosshair] button,
+  html[data-crosshair] [role="button"],
+  html[data-crosshair] label {
+    cursor: none;
+  }
+  html[data-crosshair] input,
+  html[data-crosshair] textarea {
+    cursor: text;
+  }
+}
+
+/* ───────────────────────── Reduced motion ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .glitch::before,
+  .glitch::after,
+  .shine::after {
+    display: none;
+  }
+  .boot {
+    display: none;
+  }
 }
