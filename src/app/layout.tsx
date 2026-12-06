@@ -12,8 +12,9 @@ const saira = Saira_Condensed({ subsets: ["latin"], weight: ["600", "700", "800"
 const chakra = Chakra_Petch({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-chakra", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
-// Absolute base for social-card URLs: SITE_URL if set, else the Vercel preview URL, else local dev.
-const SITE_URL = process.env.SITE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+// Absolute base for social-card URLs: SITE_URL if set, else Vercel's production domain, else this deployment's URL, else local dev.
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const SITE_URL = process.env.SITE_URL || (vercelHost ? `https://${vercelHost}` : "http://localhost:3000");
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
