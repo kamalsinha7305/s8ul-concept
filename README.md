@@ -1,5 +1,7 @@
 # S8UL: concept redesign
 
+**Live preview:** https://s8ul-concept.vercel.app
+
 A gaming-themed, single-site redesign for S8UL that brings the live creators hub, esports, Hall of Fame and the official store together. It was built as a pitch.
 
 > **Unofficial fan-made concept.** It is not affiliated with or endorsed by S8UL. Names, logos and content belong to their owners. The site sets `noindex`, and a disclaimer sits in every footer. Run it locally or share a private preview with S8UL directly. Don't publish it as if it were the official site.
